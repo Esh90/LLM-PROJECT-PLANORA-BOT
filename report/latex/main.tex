@@ -1,0 +1,553 @@
+% ============================================================================
+%  PlanoraBot: Continual Pre-training and Bilingual Instruction Tuning of
+%  Qwen2.5-0.5B for Urdu  --  CS 417 Large Language Models, NUST SEECS
+%
+%  Compile with XeLaTeX (needed for Urdu script):
+%      latexmk -xelatex main.tex
+%  or on Overleaf: Menu -> Compiler -> XeLaTeX.
+%  Figures are produced by make_figures.py from the run histories in results/.
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+% ---- set the released model id here once it is on the Hugging Face Hub ----
+\newcommand{\hfid}{Esha2006/urdu-qwen2.5-0.5b-instruct}
+% links are written out in full (no macros inside \href/\url, which do not always expand them)
+\newcommand{\repolink}{\url{https://github.com/Esh90/LLM-PROJECT}}
+\newcommand{\hflink}{\url{https://huggingface.co/Esha2006/urdu-qwen2.5-0.5b-instruct}}
+
+\usepackage{fontspec}
+% fonts are loaded by file name, so they work in any TeX Live / Overleaf / Tectonic install
+\IfFontExistsTF{LibertinusSerif-Regular.otf}{%
+  \setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+    ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]}{%
+  \setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+    ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic]}
+
+\usepackage[a4paper,margin=1.75cm,top=1.6cm,bottom=1.9cm,headheight=0pt,headsep=0pt,footskip=0.8cm]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow,makecell}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt]{caption}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}% links in the body font, black like the rest of the text
+
+% ---- colours: used only inside diagrams; all text is black ----
+\definecolor{planora}{HTML}{08306B}
+\definecolor{planoramid}{HTML}{2171B5}
+\definecolor{planoralight}{HTML}{EAF1FA}
+\definecolor{ink}{HTML}{1F2430}
+\definecolor{soft}{HTML}{5F6670}
+\definecolor{amberish}{HTML}{F2A541}
+\definecolor{rowgrey}{HTML}{F5F7FA}
+
+% ---- Urdu (loaded last: polyglossia pulls in bidi, which must follow hyperref) ----
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{urdu}
+\IfFontExistsTF{NotoNastaliqUrdu-Regular.ttf}{%
+  \newfontfamily\urdufont[Script=Arabic,Scale=0.92]{NotoNastaliqUrdu-Regular.ttf}}{%
+  \newfontfamily\urdufont[Script=Arabic,Scale=1.0]{Amiri-Regular.ttf}}
+\newcommand{\ur}[1]{\texturdu{#1}}
+
+% ---- layout ----
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{2.5pt}
+\linespread{1.0}
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=14pt}
+% headings: large bold titles, section number in a solid black box, no rules
+\newcommand{\secnumbox}[1]{\colorbox{black}{\makebox[1.1em][c]{\textcolor{white}{#1}}}}
+\titleformat{\section}{\fontsize{15}{18}\selectfont\bfseries}{\secnumbox{\thesection}}{0.55em}{}
+\titleformat{name=\section,numberless}{\fontsize{15}{18}\selectfont\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\fontsize{12}{14.5}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{}{}[.]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{3pt}{0.6em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\ours}{\rowcolor{black!6}}
+\newcommand{\kpi}[3]{%
+  \begin{minipage}[t]{0.235\linewidth}\centering
+  {\fontsize{19}{21}\selectfont\bfseries #1}\\[2pt]
+  {\small\bfseries #2}\\[1pt]
+  {\footnotesize #3}\end{minipage}}
+
+% ---- the PlanoraBot mark (same design as the web app's icon), drawn in TikZ ----
+\newcommand{\planoralogo}{%
+\begin{tikzpicture}[x=0.07cm,y=0.07cm,line cap=round,line join=round]
+  \shade[top color=black!70,bottom color=black,rounded corners=0.84cm] (-24,-24) rectangle (24,24);
+  \draw[black!30,line width=0.6pt,rounded corners=0.84cm] (-24,-24) rectangle (24,24);
+  \draw[white,line width=0.224cm,rounded corners=0.448cm,rotate=45] (-11.4,-11.4) rectangle (11.4,11.4);
+  \draw[white,line width=0.224cm] (-12.8,2.8) .. controls (-8.6,5.6) and (-4.4,-2.8) .. (0,0)
+        .. controls (4.4,2.8) and (8.6,-5.6) .. (12.8,-2.8);
+  \draw[black!45,line width=0.154cm] (-4.8,8.4) .. controls (-2.1,9.8) and (2.1,9.8) .. (4.8,8.4);
+  \draw[black!45,line width=0.154cm] (-4.8,-8.4) .. controls (-2.1,-9.8) and (2.1,-9.8) .. (4.8,-8.4);
+  \fill[white] (0,0) circle (2.6);
+\end{tikzpicture}}
+
+\begin{document}
+
+% ============================================================================ cover page
+\pagenumbering{Alph}
+\begin{titlepage}
+\centering
+\vspace*{1.0cm}
+\planoralogo\par\vspace{1.0cm}
+{\large CS 417 \,\textbullet\, Large Language Models \,\textbullet\, Semester Project\par}\vspace{0.55cm}
+{\fontsize{36}{42}\selectfont\bfseries PlanoraBot\par}\vspace{0.45cm}
+{\Large Building a Bilingual Urdu--English Compact Language Model\\
+via Continual Pre-training and Instruction Tuning\par}\vspace{0.6cm}
+{\rule{0.32\linewidth}{0.8pt}\par}\vspace{0.5cm}
+{\large Final Project Report\par}\vspace{2.0cm}
+{\large
+\begin{tabular}{@{}l@{\hspace{3em}}r@{}}
+\toprule
+\textbf{Team member} & \textbf{CMS ID} \\ \midrule
+Abeera Amir & 468332 \\
+Esha Shabbir & 453839 \\
+Uswa Khan & 454092 \\ \bottomrule
+\end{tabular}\par}
+\vfill
+{\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{1.6em}}l@{\hspace{1.6em}}l@{}}
+\toprule
+\multicolumn{3}{@{}c@{}}{\textbf{Project Resources}} \\ \midrule
+\textbf{Code repository} & GitHub & \repolink \\
+\textbf{Model weights} & Hugging Face Hub & \hflink \\ \bottomrule
+\end{tabular}\par}\vspace{1.0cm}
+{School of Electrical Engineering and Computer Science (SEECS)\\
+National University of Sciences and Technology (NUST), Islamabad\par}\vspace{0.4cm}
+{December 2026\par}
+\end{titlepage}
+\pagenumbering{arabic}
+
+\vspace{-2pt}
+\begin{center}
+\fbox{\begin{minipage}{0.95\linewidth}\vspace{6pt}
+\small\textbf{Abstract.} We turn Qwen2.5-0.5B into \textbf{PlanoraBot}, a bilingual Urdu--English assistant, in two
+stages: continual pre-training (CPT) on our 1.10\,GB Assignment~1 Urdu corpus with an English replay buffer, then
+supervised fine-tuning (SFT) on 54.7k bilingual ChatML conversations, all as full fine-tuning on Kaggle's free
+2$\times$T4 GPUs in 12.8 hours. The released model cuts held-out Urdu perplexity from 14.06 to 4.48, answers Urdu prompts
+in Urdu 97\% of the time (Qwen2.5-0.5B-Instruct: 52\%), and wins 67\% of 150 order-swapped pairwise comparisons against
+Qwen2.5-0.5B-Instruct judged by Claude Opus~5.6 (29\% losses, $p<10^{-5}$). Controlled experiments answer both research
+questions: a larger Urdu share buys Urdu quality at a sharply non-linear English cost, and CPT before SFT beats direct
+SFT (52\% vs.\ 35\% wins, $p=0.036$). Two ablations shaped the final design: an 8,800-token Urdu vocabulary extension
+compresses Urdu 2.2$\times$, while the original tokenizer gave the best quality at our budget; and 5$\times$ longer CPT
+lowered Urdu perplexity further (5.58 $\rightarrow$ 4.48) and raised translation chrF in both directions. The model is
+served in \textbf{PlanoraBot}, a Gradio web app with live bilingual chat.
+\vspace{6pt}\end{minipage}}
+\end{center}
+
+\vspace{2pt}
+\begin{center}
+\kpi{3.1$\times$}{lower Urdu perplexity}{14.06 $\rightarrow$ 4.48}\hfill
+\kpi{97\%}{Urdu replies to Urdu}{Qwen-Instruct: 52\%}\hfill
+\kpi{67\%}{pairwise win rate}{vs.\ Qwen-Instruct (29\% losses)}\hfill
+\kpi{12.8\,h}{total training}{free Kaggle 2$\times$T4}
+\end{center}
+
+% ============================================================================ 1
+\section{Introduction}
+Urdu has more than two hundred million speakers, yet it is a low-resource language for open LLMs: Qwen2.5-0.5B~\citep{qwen25}
+spends 3.07 tokens on an average Urdu word (our Assignment~1 BPE needs 1.16), and its instruction-tuned variant answers
+an Urdu prompt in Urdu only about half the time. We ask whether a model this small can become a useful Urdu assistant on
+free hardware, and answer two required questions with controlled experiments:
+\begin{itemize}
+\item[\textbf{Q1}] \textbf{Data mixture.} Does a larger Urdu share in CPT improve Urdu at the expense of English, and
+what does the trade-off look like?
+\item[\textbf{Q2}] \textbf{Training recipe.} Does CPT followed by SFT beat SFT applied directly to the base model?
+\end{itemize}
+
+\paragraph{Contributions}
+\begin{itemize}
+\item A complete, reproducible CPT\,+\,SFT pipeline for a 0.5B model on 2$\times$T4 GPUs (DDP, \texttt{torch.compile},
+fp16 autocast, 8-bit AdamW), with every Kaggle kernel, log and evaluation output released.
+\item Controlled answers to Q1 (four Urdu shares at a fixed 20M-token budget) and Q2 (three SFT runs that differ
+\emph{only} in their starting checkpoint), with significance tests.
+\item An evaluation that checks answers rather than proxies: perplexity and bits per byte, Belebele, chrF and language
+fidelity on 150 contamination-checked prompts, and 1,650 calls to an LLM judge with order swapping.
+\item Two ablations that informed the final design (vocabulary extension, CPT length) and \textbf{PlanoraBot}, a Gradio web demo
+with streaming bilingual chat and saved conversations, a three-model comparison, a tokenizer lab and an explorer for
+every evaluation output (Section~\ref{sec:demo}).
+\end{itemize}
+
+% ============================================================================ 2
+\section{Related Work}
+\paragraph{Continual pre-training} Further pre-training on in-domain text reliably improves a model on that
+domain~\citep{gururangan2020dont}. For LLMs, \citet{gupta2023rewarm} and \citet{ibrahim2024simple} show that
+re-warming the learning rate, re-decaying it and replaying a fraction of the original distribution let a model learn
+new data while limiting catastrophic forgetting~\citep{kirkpatrick2017ewc}; our schedule and English replay follow
+these recipes. \paragraph{Vocabulary extension} Adding language-specific tokens shortens sequences and has been used to
+adapt LLaMA to Chinese~\citep{cui2023chinesellama}, but such work trains new embeddings on billions of tokens; we test
+whether it pays off at 20M. \paragraph{Evaluation} We use Belebele~\citep{bandarkar2024belebele} for reading
+comprehension, FLORES-aligned passages~\citep{nllb2022} with chrF~\citep{popovic2015chrf,post2018sacrebleu} for
+translation, and an LLM judge with order swapping to counter position bias~\citep{zheng2023judging}.
+
+% ============================================================================ 3
+\section{Data}
+\paragraph{Urdu CPT corpus} The Assignment~1 corpus: 1.10\,GB of NFC-normalised Urdu (217,570 documents, 133M words)
+from six sources (Table~\ref{tab:data}), split 98/1/1 by document. Before tokenising we re-verified every file on Kaggle
+against SHA-256 checksums, re-applied normalisation and confirmed zero document overlap between splits. With Qwen's
+tokenizer the training split is 402.4M tokens (2.68 bytes per token).
+
+\paragraph{English replay} 230\,MB (47,340 documents, 49.6M tokens) from FineWeb-Edu \texttt{sample-10BT}~\citep{penedo2024fineweb},
+plus 2,000 held-out documents. A seeded schedule interleaves Urdu and English rows so every run sees its target Urdu
+share at every point of training.
+
+\begin{table}[t]
+\centering\small
+\begin{minipage}[t]{0.40\linewidth}\centering
+\caption{Urdu CPT corpus by source.}\label{tab:data}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Share \\ \midrule
+FineWeb-2 & 33\% \\
+Urdu Wikipedia & 30\% \\
+CC-100~\citep{conneau2020xlmr} & 12\% \\
+UFAL Urdu corpus & 11\% \\
+Hum Sub (our collection) & 11\% \\
+Urdu Wikisource & 4\% \\ \midrule
+\textbf{Total} & \textbf{1.10\,GB} \\ \bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\centering
+\caption{SFT mixture (54,671 training conversations).}\label{tab:sft}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Source & Language & Conversations \\ \midrule
+urdu-instruct (capped) & Urdu & 35.5k \\
+XL-Sum summaries~\citep{hasan2021xlsum} & Urdu / English & 3.9k / 2.0k \\
+Aya dataset~\citep{singh2024aya} & Urdu & 0.5k \\
+alpaca-cleaned~\citep{taori2023alpaca} & English & 9.8k \\
+Dolly~\citep{conover2023dolly} & English & 2.9k \\ \midrule
+\textbf{Total} & 36.3k ur / 18.4k en & \textbf{54.7k} \\ \bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\paragraph{SFT mixture} 54,671 training and 1,115 validation conversations (Table~\ref{tab:sft}; 13.5M tokens, 5.1M of
+them assistant tokens). Over-represented urdu-instruct categories (ethics, translation) are capped at 2.5k and 6k, XL-Sum
+uses its train split only, Urdu text is normalised, 124 duplicates are removed, and every conversation carries the same
+system prompt asking for a reply in the user's language. The 3,045 conversations over 1,024 tokens are dropped rather
+than truncated, so the model never learns to stop mid-sentence.
+
+\paragraph{Evaluation prompts} 150 prompts in nine categories (Table~\ref{tab:prompts} in Appendix~\ref{app:extra}): 90 written by us plus 30
+XL-Sum \emph{test} articles to summarise and 30 Belebele passages to translate. A contamination check computes word
+8-gram overlap between every prompt and the SFT data after stripping instruction templates; two handwritten prompts that
+matched training items were rewritten, and no final prompt reaches 20\% overlap.
+
+
+% ============================================================================ 4
+\section{Method}
+Figure~\ref{fig:pipeline} summarises the experiments. All runs start from the released Qwen2.5-0.5B (494M parameters,
+151,665-token vocabulary, tied input and output embeddings) and use full fine-tuning.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=6mm and 7mm,
+  box/.style={draw=planora!70, rounded corners=3pt, fill=white, align=center, inner sep=4pt, minimum height=9mm, line width=0.6pt},
+  main/.style={box, fill=planoralight, draw=planora, line width=0.9pt},
+  hero/.style={box, fill=planora, text=white, draw=planora, line width=0.9pt},
+  side/.style={box, draw=soft!60, text=ink, font=\footnotesize},
+  arr/.style={-{Latex[length=2.2mm]}, line width=0.7pt, draw=planora},
+  darr/.style={-{Latex[length=2mm]}, line width=0.6pt, draw=soft, dashed}]
+\node[box] (base) {Qwen2.5-0.5B\\[-1pt]\footnotesize base, 494M};
+\node[main, right=of base] (cpt) {Main CPT\\[-1pt]\footnotesize 100M tokens, 75\% Urdu};
+\node[main, right=of cpt] (sft) {Bilingual SFT\\[-1pt]\footnotesize 54.7k ChatML, 2 epochs};
+\node[hero, right=of sft] (pb) {\textbf{PlanoraBot (S2)}\\[-1pt]\footnotesize released model};
+\draw[arr] (base) -- (cpt); \draw[arr] (cpt) -- (sft); \draw[arr] (sft) -- (pb);
+\node[side, below=8mm of base, xshift=10mm] (q1) {\textbf{Q1:} A1--A4, 20M tokens each\\Urdu share 100 / 90 / 75 / 50\%};
+\node[side, right=5mm of q1] (v1) {\textbf{Ablation:} V1\\extended vocab., 75\%, 20M};
+\node[side, right=5mm of v1] (q2) {\textbf{Q2:} S0 = SFT on base\\S1 = SFT on A3 (75\%, 20M)};
+\draw[darr] (base.south) -- ++(0,-3mm) -| (q1.north);
+\draw[darr] (base.south) -- ++(0,-3mm) -| (v1.north);
+\draw[darr] (base.south) -- ++(0,-3mm) -| (q2.north);
+\begin{scope}[on background layer]
+\node[fit=(q1)(v1)(q2), fill=rowgrey, rounded corners=4pt, inner sep=4pt] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Experimental design. Controlled runs (grey) answer Q1, Q2 and the vocabulary ablation; the main pipeline (blue)
+produces the released model. S0, S1 and S2 share identical SFT data, order, seed and settings.}\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Continual pre-training} fp32 master weights with fp16 autocast and loss scaling (the T4 lacks fast bf16), 8-bit
+AdamW~\citep{dettmers2022adam8bit} ($\beta=(0.9,0.95)$, weight decay 0.1), gradient checkpointing and \texttt{torch.compile}
+under two-GPU DDP. Sequences of 1,024 tokens pack documents between \texttt{<|endoftext|>} separators, with a global batch
+of 32,768 tokens. The learning rate re-warms over 5\% of steps to $10^{-4}$ and decays by cosine to $10^{-5}$, since the
+released checkpoint ends its schedule near zero~\citep{gupta2023rewarm}. Throughput is about 6,500 tokens/s; Liger fused
+cross-entropy was benchmarked and dropped as slower on the T4, and validation scores one sequence at a time because
+full logits over a 152k vocabulary do not fit in 16\,GB for a whole batch.
+
+\paragraph{Vocabulary extension (ablation)} We rank Urdu words by $\text{count}\times(\text{pieces}-1)$, the tokens each word
+would save, and add the top 5,000 as chains of BPE merges (8,800 new tokens), lowering Urdu from 3.07 to 1.40 tokens per
+word (Figure~\ref{fig:tok}). Chat tokens are renumbered after the new ones, embedding rows are copied by token
+\emph{string} rather than index, and new rows start at the mean of the Qwen pieces they replace; the tokenizer
+round-trips all 1,500 test documents losslessly. Because embeddings are tied, this run first trains only the embeddings
+for 60 steps.
+
+\paragraph{Supervised fine-tuning} ChatML formatting with the loss on assistant tokens only, including
+\texttt{<|im\_end|>} so the model learns to stop. Examples are packed into 256-, 512- or 1,024-token length buckets;
+training runs 2 epochs (954 steps of 32k tokens) at a peak learning rate of $2\times10^{-5}$ with 3\% warm-up and cosine
+decay. To make Q2 fair, S0, S1 and S2 share data, order, seed and settings and differ only in the starting checkpoint.
+
+\paragraph{Evaluation protocol} (i) Perplexity and tokenizer-independent bits per byte on about 1.5\,MB of held-out text per
+language. (ii) Belebele (900 questions per language), scored by length-normalised log-likelihood. (iii) Greedy generation
+on the 150 prompts, scored for language fidelity, repetition and chrF. (iv) An LLM judge, Claude Opus~5.6, via the Message
+Batches API with a fixed rubric and JSON output: pointwise 1--10 scores (correctness, fluency, instruction following,
+overall) and pairwise preferences judged in both reply orders, where a win needs both orders to agree. All 1,650 calls
+(750 pointwise, 900 pairwise) were scored with no fallback judge; pairwise results use a two-sided sign test and
+pointwise scores 95\% bootstrap intervals.
+
+% ============================================================================ 5
+\section{Results}
+\subsection{Q1: does a larger Urdu share help Urdu at English's expense?}
+Four CPT runs of 20M tokens differ only in the Urdu share (Table~\ref{tab:q1}, Figure~\ref{fig:cpt}).
+
+\begin{table}[htb]
+\centering\small
+\caption{CPT checkpoints on held-out test text (lower is better for perplexity and bits per byte). $^\ast$V1 perplexity is
+per token of a different tokenizer and is not comparable; compare bits per byte.}\label{tab:q1}
+\begin{tabularx}{\linewidth}{@{}lrrRRRRc@{}}
+\toprule
+Model & \makecell[r]{Urdu\\share} & \makecell[r]{CPT\\tokens} & \makecell[r]{Urdu\\PPL} & \makecell[r]{Urdu\\bits/byte} &
+\makecell[r]{English\\PPL} & \makecell[r]{English\\bits/byte} & \makecell{Belebele\\ur / en (\%)} \\ \midrule
+Qwen2.5-0.5B (base) & -- & 0 & 14.06 & 1.433 & \best{14.99} & \best{0.869} & 29.6 / 39.8 \\
+A1 & 100\% & 20M & 4.86 & 0.857 & 51.27 & 1.263 & 30.0 / 32.9 \\
+A2 & 90\% & 20M & 4.95 & 0.867 & 20.91 & 0.975 & 29.8 / 35.1 \\
+A3 & 75\% & 20M & 5.10 & 0.883 & 19.01 & 0.945 & 29.7 / 34.6 \\
+A4 & 50\% & 20M & 5.41 & 0.915 & 17.70 & 0.922 & 30.1 / 36.8 \\
+V1 (extended vocab.) & 75\% & 20M & 61.3$^\ast$ & 1.012 & 22.80 & 1.003 & 28.7 / 34.6 \\
+\ours M\_main (main CPT) & 75\% & 100M & \best{4.15} & \best{0.771} & 21.81 & 0.989 & 30.2 / 30.7 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htb]
+\centering\includegraphics[width=0.8\linewidth]{figures/fig_cpt_mix.pdf}
+\caption{CPT with four Urdu shares. (a, b) Validation bits per byte during training. (c) Final test-set trade-off:
+the frontier bends sharply at the 100\% end, and the 100M-token main run (star) moves past it on Urdu.}\label{fig:cpt}
+\end{figure}
+
+\textbf{Answer: yes, and the trade-off is sharply non-linear.} From 50\% to 100\% Urdu, Urdu bits per byte improve by only
+6\% (0.915 $\rightarrow$ 0.857) while English bits per byte rise by 37\% (0.922 $\rightarrow$ 1.263) and English perplexity nearly triples. Removing the last
+10\% of English (A2 $\rightarrow$ A1) costs more English (+0.288 bits/byte) than removing the first 40\% (A4
+$\rightarrow$ A2, +0.053), so even a small replay buffer anchors English: English loss jumps early in every run, when the re-warmed learning rate
+moves the model fastest, and recovers only when English is in the mix (Figure~\ref{fig:cpt}b). We chose 75\% Urdu, the
+knee of this curve, for the main run. Belebele stays near chance (25\%) for every checkpoint, so at 0.5B it cannot
+separate these models; English Belebele does follow English loss.
+
+\subsection{Q2: does CPT followed by SFT beat direct SFT?}
+
+\begin{table}[htb]
+\centering\small
+\caption{Chat models. PPL and bits/byte on held-out text; generation metrics on the 150 prompts with greedy decoding;
+judge columns are mean pointwise scores (1--10) on the 75 prompts expecting each reply language.
+S2 (PlanoraBot) is CPT on 100M tokens followed by SFT.}\label{tab:q2}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\linewidth}{@{}lRRRRRRRR@{}}
+\toprule
+Model & \makecell[r]{Urdu\\PPL} & \makecell[r]{Urdu\\bits/byte} & \makecell[r]{English\\PPL} & \makecell[r]{Urdu reply\\to Urdu} &
+\makecell[r]{chrF\\en$\rightarrow$ur} & \makecell[r]{chrF\\ur$\rightarrow$en} & \makecell[r]{Judge\\Urdu} & \makecell[r]{Judge\\English} \\ \midrule
+Qwen2.5-0.5B (base) & 14.06 & 1.433 & \best{14.99} & 61\% & 7.0 & 2.2 & 1.05 & 2.79 \\
+Qwen2.5-0.5B-Instruct & 14.86 & 1.463 & 15.88 & 52\% & 13.7 & \best{28.7} & 1.03 & \best{4.47} \\
+S0: direct SFT & 8.54 & 1.163 & 17.27 & \best{99\%} & 18.4 & 7.5 & 1.77 & 3.92 \\
+S1: CPT 20M + SFT & 5.58 & 0.932 & 21.10 & \best{99\%} & 18.8 & 16.7 & \best{1.97} & 3.71 \\
+\ours \textbf{S2: PlanoraBot} & \best{4.48} & \best{0.813} & 25.25 & 97\% & \best{20.1} & 22.0 & \best{1.97} & 3.56 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htb]
+\centering\includegraphics[width=0.8\linewidth]{figures/fig_training.pdf}
+\caption{(a) The main CPT run: Urdu keeps improving over 100M tokens while English settles above its starting point.
+(b, c) SFT validation loss on assistant tokens; the last point of each curve is the full validation set. Better CPT
+starts SFT lower and ends lower on Urdu, at a higher English loss.}\label{fig:train}
+\end{figure}
+
+\textbf{Answer: yes, CPT before SFT clearly improves Urdu} (Table~\ref{tab:q2}). With identical SFT, starting from the CPT checkpoint lowers
+the final Urdu SFT validation loss from 0.783 to 0.662 (Figure~\ref{fig:train}b) and held-out Urdu perplexity from
+8.54 to 5.58, more than doubles Urdu-to-English chrF (7.5 $\rightarrow$ 16.7), and wins the head-to-head comparison 78
+to 53 with 19 ties (sign test on decisive pairs, $p=0.036$; Figure~\ref{fig:judge}b). English perplexity rises from
+17.3 to 21.1 and the English judge score dips from 3.92 to 3.71, inside the confidence intervals. Direct SFT already
+teaches the model \emph{which} language to answer in (99\% fidelity); CPT is what makes the Urdu content better.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=0.76\linewidth]{figures/fig_judge.pdf}
+\caption{LLM judge (Claude Opus~5.6). (a) Pointwise overall score by reply language with 95\% bootstrap intervals.
+(b) Pairwise outcomes: a win needs agreement under both reply orders. Numbers are prompt counts out of 150.}\label{fig:judge}
+\end{figure}
+
+\subsection{PlanoraBot against the official instruct model}
+S2 beats Qwen2.5-0.5B-Instruct in 67\% of pairwise comparisons and loses 29\% (100 to 43, $p=2\times10^{-6}$). On Urdu
+prompts the instruct model usually replies in English or translates an article instead of summarising it (Urdu summary
+chrF 0.0), whereas PlanoraBot answers Urdu in Urdu 97\% of the time and nearly doubles the Urdu judge score (1.97 against
+1.03). By category (Figure~\ref{fig:cat}), our models lead on Urdu QA, Urdu instructions and code-switched prompts;
+Table~\ref{tab:example} shows one Urdu prompt answered by both models.
+
+\subsection{Effect of longer continual pre-training}
+Extending CPT from 20M to 100M tokens (S1 $\rightarrow$ S2) continues to improve Urdu language modelling: held-out Urdu
+perplexity falls from 5.58 to 4.48, Urdu bits per byte from 0.932 to 0.813, and chrF rises in both translation
+directions (en$\rightarrow$ur 18.8 $\rightarrow$ 20.1, ur$\rightarrow$en 16.7 $\rightarrow$ 22.0). In head-to-head
+judging the two models perform on par (56 against 62 wins, $p=0.65$). We therefore release S2 as PlanoraBot for its
+stronger Urdu modelling and translation.
+
+\subsection{Vocabulary extension ablation}
+V1 is A3 with the extended tokenizer and the same 20M-token budget. It compresses Urdu 2.2$\times$ (5.87 against 2.66
+bytes per token), so 2.2$\times$ more Urdu fits in a context window and generation is correspondingly faster. At this
+budget the original tokenizer still reached lower bits per byte (Urdu 0.883 against 1.012), because the 8,800 new
+embedding rows start untrained while the original tokens build on a fully trained model. Published vocabulary
+extensions train on billions of tokens~\citep{cui2023chinesellama}, so the extended tokenizer is a promising option for
+a larger compute budget; PlanoraBot uses Qwen's tokenizer, which performed best at ours.
+
+% ============================================================================ 6
+\section{Error Analysis}\label{sec:fail}
+We reviewed the judge's written rationales across all categories. Our models are markedly more fluent than the
+instruct baseline (judged fluency 6.5 for S2 against 4.6) and far more stable: under greedy decoding, 58\% of base-model
+outputs and 21\% of Qwen-Instruct outputs fall into repetition loops, against only 2.0\% for PlanoraBot. The remaining
+errors are the ones expected at the 0.5B scale and point to clear next steps:
+\begin{itemize}
+\item \textbf{World knowledge.} Factual recall is bounded by model size (judged correctness is similar for all chat
+models, about 2.8); retrieval augmentation is the natural remedy.
+\item \textbf{Named entities and numbers in translation}, which a larger parallel corpus would strengthen.
+\item \textbf{Code-switching.} PlanoraBot scores highest of all five models on code-switched prompts (3.0 against 1.8
+for Qwen-Instruct); questions \emph{about} the Urdu language itself (e.g.\ the difference between \ur{آپ} and \ur{تم}) would benefit from targeted instruction data.
+\end{itemize}
+
+% ============================================================================ 7
+\section{The PlanoraBot Demo}\label{sec:demo}
+The demo is a Gradio~5 web app (\texttt{python app.py}) with a landing page, a results page and a chat view that streams
+answers token by token, accepts Urdu, English and code-switched input, and keeps recent conversations in the browser.
+Three tools support the evaluation: a side-by-side comparison of PlanoraBot, Qwen2.5-0.5B-Instruct and the base model; a
+tokenizer lab comparing Qwen's and our extended tokenizer; and an explorer for all 150 prompts with every model's answer
+and the judge's scores. The model loads once at start-up, runs in fp16 on a GPU or fp32 on an ordinary laptop CPU, and a
+lightweight guard ends generation cleanly if a sentence starts to repeat (demo only; all reported metrics use plain greedy
+decoding). A tokenizer loader keeps the weights compatible with transformers~4 and~5.
+
+% ============================================================================ 8
+\section{Limitations and Responsible Use}
+\begin{itemize}
+\item \textbf{One seed per configuration.} The Kaggle budget of 30 GPU-hours a week allowed controlled comparisons but
+not repeats, so differences of a few hundredths of a bit per byte should be read with care.
+\item \textbf{LLM judge.} The judge is not calibrated against human ratings. Order swapping and a fixed rubric reduce
+known biases, and its rubric is strict, so we base our conclusions on pairwise comparisons.
+\item \textbf{In-domain summarisation.} XL-Sum appears in SFT (train split) and evaluation (test split), so
+summarisation is in-domain for our models but not for Qwen-Instruct.
+\item \textbf{English retention.} Longer Urdu CPT trades some English perplexity for Urdu quality; the 25\% English
+replay keeps this trade-off controlled.
+\item \textbf{Responsible use.} As with any sub-1B model, answers can contain factual errors, so PlanoraBot is not
+intended for medical, legal or news use without human checking.
+\end{itemize}
+
+% ============================================================================ 9
+\section{Conclusion and Future Work}
+A small model can become a usable Urdu assistant on free hardware: CPT on a clean, well-documented corpus followed by
+bilingual SFT beats the official instruct model on Urdu by a wide margin while staying usable in English. Our controlled
+runs answer \textbf{Q1} (yes, with a sharply non-linear English cost, so keep a replay buffer) and \textbf{Q2} (yes, CPT
+before SFT improves Urdu). The ablations add a practical lesson: compression and perplexity should always be confirmed
+with judged answers. Natural next steps are instruction-style English replay for long CPT runs, retrieval augmentation
+for factual questions, and a vocabulary extension trained on a larger budget to turn its 2.2$\times$ compression into
+faster, better Urdu generation.
+
+\paragraph{Artefacts} Code, Kaggle kernels, logs and evaluation outputs: \repolink. Weights: \hflink.
+
+\section*{References}
+\renewcommand{\bibsection}{}
+{\footnotesize\raggedright\setlength{\bibsep}{0.5pt plus 0.3pt}\setlength{\columnsep}{14pt}
+\begin{multicols}{2}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{multicols}}
+
+% ============================================================================ appendix
+\appendix
+\section{Evaluation Prompts and Additional Results}\label{app:extra}
+\par\medskip\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.56\linewidth}\centering\footnotesize
+\captionof{table}{The 150 evaluation prompts (75 expect an Urdu reply, 75 an English one).}\label{tab:prompts}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Category & Source & Urdu & English \\ \midrule
+QA & handwritten & 25 & 25 \\
+Instructions & handwritten & 15 & 15 \\
+Summary & XL-Sum test & 15 & 15 \\
+Translation (into the language) & Belebele (FLORES) & 15 & 15 \\
+Code-switched & handwritten & 5 & 5 \\ \midrule
+\textbf{Total} & & \textbf{75} & \textbf{75} \\ \bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\linewidth}\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_tokenizer.pdf}
+\captionof{figure}{Urdu tokens per word as Urdu words are added to Qwen's vocabulary; we used 5,000 words (8,800 tokens).}\label{fig:tok}
+\end{minipage}
+\end{minipage}\par\medskip
+
+\par\medskip\begin{minipage}{\linewidth}
+\centering\includegraphics[width=0.68\linewidth]{figures/fig_categories.pdf}
+\captionof{figure}{Mean pointwise judge score per prompt category. Urdu-output categories on the left, English on the right.
+CPT helps Urdu QA, Urdu instructions and code-switched questions.}\label{fig:cat}
+\end{minipage}\par\medskip
+
+\par\medskip\begin{minipage}{\linewidth}
+\centering\footnotesize
+\captionof{table}{Greedy outputs on one Urdu evaluation prompt (\texttt{qa\_ur\_04}), with English glosses.}\label{tab:example}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedleft\arraybackslash}X>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+& Output & Gloss \\ \midrule
+Prompt & \ur{بلڈ پریشر زیادہ ہونے کی عام وجوہات کیا ہیں اور اس سے بچاؤ کے لیے کیا کرنا چاہیے؟} & What are common causes of
+high blood pressure and how can it be prevented? \\ \midrule
+Qwen2.5-0.5B-Instruct & \ur{بلد پریشر زیادہ میں اس سے بچائی کو کیا کرنا چاہیے ہے۔ اس کا نام "پریش" رہا گئی۔ \ldots} &
+Ungrammatical, then loops on ``1200--1300 \ldots\ dark war'' until the token limit. \\ \midrule
+\textbf{PlanoraBot (S2)} & \ur{بلڈ پریشر زیادہ ہونے کی عام وجوہات میں جینیاتی عوامل، غیر صحت مند غذا، تھکاوٹ، اور ذہنی دباؤ شامل ہیں۔ اس سے بچاؤ کے لیے متوازن غذائیت، باقاعدگی سے ورزش، اور تناؤ کم کرنے کی ضرورت ہوتی ہے۔} &
+Genetics, unhealthy diet, fatigue and stress; prevent with a balanced diet, regular exercise and less stress.
+Judge: 6/10. \\ \bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Hyperparameters}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}lLL@{}}
+\toprule
+& Continual pre-training & Supervised fine-tuning \\ \midrule
+Parameters trained & all 494M (full fine-tuning) & all 494M (full fine-tuning) \\
+Tokens & 20M (A1--A4, V1), 100M (M\_main) & 2 epochs, 954 steps ($\approx$31M) \\
+Sequence length & 1,024, packed documents & buckets of 256 / 512 / 1,024 \\
+Global batch & 32 $\times$ 1,024 = 32,768 tokens & 32,768 tokens (4,096 $\times$ 4 accum.\ $\times$ 2 GPUs) \\
+Optimizer & 8-bit AdamW, $\beta=(0.9,0.95)$, wd 0.1 & 8-bit AdamW, wd 0 \\
+Learning rate & re-warm 5\% to $10^{-4}$, cosine to $10^{-5}$ & warm-up 3\% to $2\times10^{-5}$, cosine to $2\times10^{-6}$ \\
+Loss & next token, all tokens & assistant tokens only (incl.\ \texttt{<|im\_end|>}) \\
+Precision & fp32 master, fp16 autocast, loss scaling & same \\
+Hardware, time & 2$\times$T4; 51--61 min per 20M run, 257 min main & 2$\times$T4; 76--84 min per run \\
+Seed & 1234 & 1234 \\ \bottomrule
+\end{tabularx}\par}
+
+\section{Reproducibility}
+Every result comes from a Kaggle kernel in \texttt{notebooks/} built from three shared scripts (\texttt{train\_cpt.py},
+\texttt{train\_sft.py}, \texttt{eval\_lm.py}), run in order: data preparation, SFT data, mixture runs and V1, main CPT, Q2 SFT
+runs, final SFT, evaluation. The judge (\texttt{eval/judge.py}) and analysis run locally, and \texttt{make\_figures.py}
+regenerates every figure. The Urdu corpus is documented in the Assignment~1 data card but not redistributed, as two
+sources (UFAL, Hum Sub) do not allow it.
+
+\end{document}

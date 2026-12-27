@@ -1,0 +1,52 @@
+{
+ "Qwen2.5-0.5B (base)": {
+  "urdu_ppl": 14.062,
+  "eng_ppl": 14.985,
+  "belebele_ur": 0.2956,
+  "belebele_en": 0.3978,
+  "fidelity_ur": 0.613,
+  "chrf_en2ur": 6.99,
+  "chrf_ur2en": 2.2,
+  "judge_overall": 1.92
+ },
+ "Qwen2.5-0.5B-Instruct": {
+  "urdu_ppl": 14.864,
+  "eng_ppl": 15.875,
+  "belebele_ur": 0.3011,
+  "belebele_en": 0.3911,
+  "fidelity_ur": 0.52,
+  "chrf_en2ur": 13.73,
+  "chrf_ur2en": 28.7,
+  "judge_overall": 2.747
+ },
+ "S0: direct SFT": {
+  "urdu_ppl": 8.541,
+  "eng_ppl": 17.268,
+  "belebele_ur": 0.3189,
+  "belebele_en": 0.4378,
+  "fidelity_ur": 0.987,
+  "chrf_en2ur": 18.37,
+  "chrf_ur2en": 7.49,
+  "judge_overall": 2.847
+ },
+ "S1: CPT 20M + SFT": {
+  "urdu_ppl": 5.579,
+  "eng_ppl": 21.103,
+  "belebele_ur": 0.3111,
+  "belebele_en": 0.4122,
+  "fidelity_ur": 0.987,
+  "chrf_en2ur": 18.78,
+  "chrf_ur2en": 16.66,
+  "judge_overall": 2.84
+ },
+ "S2: CPT 100M + SFT (ours)": {
+  "urdu_ppl": 4.48,
+  "eng_ppl": 25.249,
+  "belebele_ur": 0.3089,
+  "belebele_en": 0.3722,
+  "fidelity_ur": 0.973,
+  "chrf_en2ur": 20.12,
+  "chrf_ur2en": 22.01,
+  "judge_overall": 2.767
+ }
+}

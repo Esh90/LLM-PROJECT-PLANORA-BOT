@@ -1,0 +1,11 @@
+# Minimal dependencies for the PlanoraBot web app (python app.py).
+# Install torch first for your platform, e.g. CPU only:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+transformers>=4.46
+tokenizers>=0.20
+huggingface_hub>=0.26
+accelerate>=1.0
+gradio>=5.0,<6
+protobuf
+sentencepiece
