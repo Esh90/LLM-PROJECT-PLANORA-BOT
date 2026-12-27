@@ -1,0 +1,12 @@
+torch>=2.4
+transformers>=4.46
+tokenizers>=0.20
+datasets>=3.0
+accelerate>=1.0
+bitsandbytes>=0.44
+huggingface_hub>=0.26
+anthropic>=0.40
+sacrebleu>=2.4
+numpy
+matplotlib
+gradio>=5.0

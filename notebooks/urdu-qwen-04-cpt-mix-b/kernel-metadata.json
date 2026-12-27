@@ -1,0 +1,20 @@
+{
+ "id": "eshashabbir2004/urdu-qwen-04-cpt-mix-b",
+ "title": "urdu-qwen-04-cpt-mix-b",
+ "code_file": "train_cpt.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_tpu": "false",
+ "enable_internet": "true",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "eshashabbir2004/urdu-qwen-assets"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "eshashabbir2004/urdu-qwen-01-data-prep"
+ ],
+ "model_sources": []
+}

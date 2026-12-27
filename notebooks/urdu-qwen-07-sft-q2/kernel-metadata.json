@@ -1,0 +1,21 @@
+{
+ "id": "eshashabbir2004/urdu-qwen-07-sft-q2",
+ "title": "urdu-qwen-07-sft-q2",
+ "code_file": "train_sft.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_tpu": "false",
+ "enable_internet": "true",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "eshashabbir2004/urdu-qwen-assets"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "eshashabbir2004/urdu-qwen-02-sft-data",
+  "eshashabbir2004/urdu-qwen-04-cpt-mix-b"
+ ],
+ "model_sources": []
+}

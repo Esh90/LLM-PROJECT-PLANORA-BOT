@@ -1,0 +1,14 @@
+.env
+models/
+data/
+eval/cache/
+results/*_dl/
+results/eval_a/
+results/eval_b/
+logs_gpu_queue.txt
+notebooks/urdu-qwen-08-eval-cpt/
+notebooks/urdu-qwen-11-eval-chat/
+notebooks/urdu-qwen-09-cpt-main_ext_unused/
+__pycache__/
+*.pyc
+team_split/
