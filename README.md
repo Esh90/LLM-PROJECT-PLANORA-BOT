@@ -12,7 +12,7 @@ Qwen2.5-0.5B adapted into a bilingual Urdu and English assistant: continual pre-
 Assignment 1 Urdu corpus with a 25% English replay buffer, then supervised fine-tuning (SFT) on 54.7k bilingual
 ChatML conversations. Everything was trained with full fine-tuning on Kaggle's free 2x T4 GPUs.
 
-Report: [`report/report.pdf`](report/report.pdf). Weights: [Esha2006/urdu-qwen2.5-0.5b-instruct](https://huggingface.co/Esha2006/urdu-qwen2.5-0.5b-instruct).
+Report: [`report/latex/main.pdf`](report/latex/main.pdf). Weights: [Esha2006/urdu-qwen2.5-0.5b-instruct](https://huggingface.co/Esha2006/urdu-qwen2.5-0.5b-instruct).
 
 ## Results
 
