@@ -1,0 +1,26 @@
+{
+ "urdu_train": {
+  "docs": 213218,
+  "bytes": 1078272181
+ },
+ "urdu_val_overlap_with_train_removed": 0,
+ "urdu_val": {
+  "docs": 2176,
+  "bytes": 12120212
+ },
+ "urdu_test_overlap_with_train_removed": 0,
+ "urdu_test": {
+  "docs": 2176,
+  "bytes": 11433902
+ },
+ "english_train": {
+  "docs": 47340,
+  "bytes": 230005545,
+  "source": "HuggingFaceFW/fineweb-edu sample-10BT"
+ },
+ "english_eval": {
+  "docs": 2000,
+  "bytes": 9985877
+ },
+ "seconds": 1161
+}

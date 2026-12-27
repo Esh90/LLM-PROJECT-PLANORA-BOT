@@ -1,0 +1,55 @@
+{
+ "seq_len": 1024,
+ "streams": {
+  "urdu_train_orig": {
+   "tokens": 402402447,
+   "bytes": 1078272181,
+   "bytes_per_token": 2.68,
+   "eos_id": 151643
+  },
+  "urdu_val_orig": {
+   "tokens": 4508102,
+   "bytes": 12120212,
+   "bytes_per_token": 2.689,
+   "eos_id": 151643
+  },
+  "eng_train_orig": {
+   "tokens": 49550107,
+   "bytes": 230005545,
+   "bytes_per_token": 4.642,
+   "eos_id": 151643
+  },
+  "eng_val_orig": {
+   "tokens": 1062611,
+   "bytes": 4910435,
+   "bytes_per_token": 4.621,
+   "eos_id": 151643
+  },
+  "urdu_train_ext": {
+   "tokens": 184107289,
+   "bytes": 1078272181,
+   "bytes_per_token": 5.857,
+   "eos_id": 160443
+  },
+  "urdu_val_ext": {
+   "tokens": 2067335,
+   "bytes": 12120212,
+   "bytes_per_token": 5.863,
+   "eos_id": 160443
+  },
+  "eng_train_ext": {
+   "tokens": 49549883,
+   "bytes": 230005545,
+   "bytes_per_token": 4.642,
+   "eos_id": 160443
+  },
+  "eng_val_ext": {
+   "tokens": 1062611,
+   "bytes": 4910435,
+   "bytes_per_token": 4.621,
+   "eos_id": 160443
+  }
+ },
+ "vocab_size_orig": 151665,
+ "vocab_size_ext": 160465
+}

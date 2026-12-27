@@ -1,0 +1,65 @@
+{
+ "urdu-instruct": {
+  "rows": 51686,
+  "kept": 36256,
+  "categories": {
+   "generation": 5907,
+   "translation": 10001,
+   "qa": 8177,
+   "classification": 4662,
+   "ethics": 9002,
+   "sentiment": 4347,
+   "reasoning": 9590
+  }
+ },
+ "aya_urdu": 654,
+ "xlsum": {
+  "urdu": 4000,
+  "english": 2000
+ },
+ "english": {
+  "alpaca": 10000,
+  "dolly": 3000
+ },
+ "duplicates_removed": 124,
+ "train_size": 54671,
+ "val_size": 1115,
+ "by_lang": {
+  "en": 18388,
+  "ur": 36283
+ },
+ "by_source": {
+  "alpaca-cleaned": 9783,
+  "urdu-instruct": 35539,
+  "xlsum-urdu": 3921,
+  "dolly": 2934,
+  "xlsum-english": 1968,
+  "aya": 526
+ },
+ "by_task": {
+  "general": 9783,
+  "qa": 8009,
+  "summarization": 6104,
+  "translation": 5899,
+  "generation": 5796,
+  "reasoning": 5494,
+  "classification": 4518,
+  "sentiment": 3816,
+  "ethics": 2450,
+  "open_qa": 717,
+  "aya": 526,
+  "general_qa": 435,
+  "brainstorming": 365,
+  "closed_qa": 338,
+  "information_extraction": 287,
+  "creative_writing": 134
+ },
+ "tokens_orig": {
+  "total": 13468866,
+  "assistant": 5122377
+ },
+ "tokens_ext": {
+  "total": 8557935,
+  "assistant": 3418013
+ }
+}
