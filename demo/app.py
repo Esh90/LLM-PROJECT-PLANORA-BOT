@@ -388,14 +388,25 @@ def tokenize(text):
 
 
 # ----------------------------------------------------------------------------- UI
-RECENT = ["پاکستان کا قومی شاعر کون ہے اور ان کی دو مشہور کتابوں کے نام بتائیں۔",
+RECENT = ["قائداعظم محمد علی جناح کون تھے؟",
           "صحت مند زندگی گزارنے کے لیے پانچ مشورے دیں۔",
           "Translate into Urdu: Education is the key to a better future.",
-          "مجھے machine learning اور deep learning کا فرق اردو میں سمجھائیں۔",
+          "social media کا بچوں کی پڑھائی پر کیا اثر پڑتا ہے؟",
           "Explain the greenhouse effect in simple words."]
+# one ready-made prompt per evaluation category, so Urdu prompts can be tried without an Urdu keyboard
 SUGGEST = [("✎  Urdu Q&A", "بلڈ پریشر زیادہ ہونے کی عام وجوہات کیا ہیں اور اس سے بچاؤ کے لیے کیا کرنا چاہیے؟"),
-           ("⇄  Translate English → Urdu", "Translate into Urdu: Clean water and good schools change the future of a village."),
-           ("≡  Mix Urdu + English", "مجھے machine learning اور deep learning کا فرق اردو میں سمجھائیں۔")]
+           ("?  English Q&A", "A train travels 180 km in 2.5 hours. What is its average speed? Show your working."),
+           ("✉  Urdu letter", "اپنے دوست کو ایک مختصر خط لکھیں جس میں اسے اپنی سالگرہ کی تقریب میں مدعو کریں۔"),
+           ("•  English list", "List five tips for giving a good presentation, as bullet points."),
+           ("≣  Urdu summary", "درج ذیل خبر کا خلاصہ ایک جملے میں لکھیں: لاہور میں آج شدید بارش ہوئی جس سے کئی سڑکیں پانی میں ڈوب گئیں۔ "
+                               "شہریوں کو دفاتر پہنچنے میں مشکلات کا سامنا کرنا پڑا۔ محکمہ موسمیات کے مطابق کل بھی بارش کا امکان ہے۔"),
+           ("≣  English summary", "Summarize in one sentence: The city council approved a new plan to plant ten thousand trees over the "
+                                  "next two years. Officials said the trees will reduce heat in summer and improve air quality. "
+                                  "Residents can volunteer to help with planting on weekends."),
+           ("⇄  English → Urdu", "Translate into Urdu: Education is the key to a better future."),
+           ("⇄  Urdu → English", "انگریزی میں ترجمہ کریں: میں روزانہ صبح سکول جاتا ہوں۔"),
+           ("≡  Urdu + English", "social media کا بچوں کی پڑھائی پر کیا اثر پڑتا ہے؟"),
+           ("≡  Proverb (mixed)", "My grandmother says 'صبر کا پھل میٹھا ہوتا ہے'. What does this proverb mean?")]
 PAGES = [("chat", "✦  AI Chat Helper", "⌘1"), ("compare", "⇆  Compare Models", "⌘2"),
          ("tokens", "▦  Tokenizer Lab", "⌘3"), ("explore", "◎  Evaluation Explorer", "⌘4")]
 
@@ -669,7 +680,7 @@ def main():
     ap = argparse.ArgumentParser(description="PlanoraBot web demo")
     ap.add_argument("--model", help="Hugging Face repo id or local folder of PlanoraBot's weights")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 7860)))
-    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    ap.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0" if os.environ.get("SPACE_ID") else "127.0.0.1"))
     ap.add_argument("--share", action="store_true", help="create a public gradio.live link")
     a = ap.parse_args()
     MODELS[OURS] = resolve_model_id(a.model)
