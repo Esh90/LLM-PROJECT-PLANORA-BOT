@@ -1,0 +1,22 @@
+{
+ "id": "eshashabbir2004/urdu-qwen-13-eval-b",
+ "title": "urdu-qwen-13-eval-b",
+ "code_file": "eval_lm.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_tpu": "false",
+ "enable_internet": "true",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "eshashabbir2004/urdu-qwen-assets"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "eshashabbir2004/urdu-qwen-01-data-prep",
+  "eshashabbir2004/urdu-qwen-09-cpt-main",
+  "eshashabbir2004/urdu-qwen-10-sft-final"
+ ],
+ "model_sources": []
+}
