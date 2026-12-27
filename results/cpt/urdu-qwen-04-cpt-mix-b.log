@@ -1,0 +1,185 @@
+[{"stream_name":"stderr","time":17.390798652,"data":"W1225 06:44:07.322000 39 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":17.390848501,"data":"W1225 06:44:07.322000 39 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":17.390853608,"data":"W1225 06:44:07.322000 39 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":17.390857676,"data":"W1225 06:44:07.322000 39 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":45.348887269,"data":"run A3_u75: 610 steps, 32 rows (32,768 tokens) per step, accum 4, urdu rows 14,648, english rows 4,883, world 2\n"}
+,{"stream_name":"stderr","time":45.606581359,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":45.614930218,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":45.703933406,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":45.746448767,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":56.587076948,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/290 [00:01\u003c05:13,  1.08s/it]\rLoading weights: 100%|██████████| 290/290 [00:01\u003c00:00, 262.90it/s]\n"}
+,{"stream_name":"stderr","time":56.614990764,"data":"\rLoading weights:   0%|          | 1/290 [00:01\u003c05:15,  1.09s/it]\rLoading weights: 100%|██████████| 290/290 [00:01\u003c00:00, 262.47it/s]\n"}
+,{"stream_name":"stdout","time":80.248363475,"data":"step 0 val {'urdu': {'loss': 2.6796, 'ppl': 14.58, 'bits_per_byte': 1.4377}, 'eng': {'loss': 2.682, 'ppl': 14.615, 'bits_per_byte': 0.8373}}\n"}
+,{"stream_name":"stderr","time":80.567236475,"data":"[rank1]:W1225 06:45:10.498000 46 torch/_logging/_internal.py:1279] [0/0] Profiler record function \u003cclass 'torch.autograd.profiler.record_function'\u003e will be ignored\n"}
+,{"stream_name":"stderr","time":80.592772736,"data":"[rank0]:W1225 06:45:10.524000 45 torch/_logging/_internal.py:1279] [0/0] Profiler record function \u003cclass 'torch.autograd.profiler.record_function'\u003e will be ignored\n"}
+,{"stream_name":"stderr","time":95.858587635,"data":"[rank0]:W1225 06:45:25.790000 45 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stderr","time":95.883122352,"data":"[rank1]:W1225 06:45:25.814000 46 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":201.420022809,"data":"step 1/610 loss 2.7375 lr 3.33e-06 gnorm 4.98 270 tok/s, 2.0 min\n"}
+,{"stream_name":"stdout","time":258.849312925,"data":"step 11/610 loss 2.7236 lr 3.67e-05 gnorm 11.58 2,018 tok/s, 3.0 min\n"}
+,{"stream_name":"stdout","time":320.276570572,"data":"step 21/610 loss 2.4182 lr 7.00e-05 gnorm 8.33 2,867 tok/s, 4.0 min\n"}
+,{"stream_name":"stdout","time":380.139758876,"data":"step 31/610 loss 2.3087 lr 1.00e-04 gnorm 8.36 3,387 tok/s, 5.0 min\n"}
+,{"stream_name":"stdout","time":438.86313409,"data":"step 41/610 loss 2.4202 lr 9.99e-05 gnorm 12.75 3,746 tok/s, 6.0 min\n"}
+,{"stream_name":"stdout","time":497.31675283,"data":"step 51/610 loss 2.2586 lr 9.97e-05 gnorm 7.68 4,007 tok/s, 7.0 min\n"}
+,{"stream_name":"stdout","time":555.530403587,"data":"step 61/610 loss 2.1631 lr 9.94e-05 gnorm 7.80 4,206 tok/s, 7.9 min\n"}
+,{"stream_name":"stdout","time":613.579633954,"data":"step 71/610 loss 2.2698 lr 9.89e-05 gnorm 4.34 4,362 tok/s, 8.9 min\n"}
+,{"stream_name":"stdout","time":670.742886059,"data":"step 81/610 loss 2.0797 lr 9.84e-05 gnorm 3.32 4,495 tok/s, 9.8 min\n"}
+,{"stream_name":"stdout","time":728.59210871,"data":"step 91/610 loss 2.1851 lr 9.76e-05 gnorm 5.64 4,599 tok/s, 10.8 min\n"}
+,{"stream_name":"stdout","time":798.875790465,"data":"step 100 val {'urdu': {'loss': 1.9686, 'ppl': 7.161, 'bits_per_byte': 1.0562}, 'eng': {'loss': 2.939, 'ppl': 18.896, 'bits_per_byte': 0.9176}}\n"}
+,{"stream_name":"stdout","time":804.538477688,"data":"step 101/610 loss 2.1519 lr 9.68e-05 gnorm 4.66 4,569 tok/s, 12.1 min\n"}
+,{"stream_name":"stdout","time":861.131943533,"data":"step 111/610 loss 2.1097 lr 9.58e-05 gnorm 5.17 4,658 tok/s, 13.0 min\n"}
+,{"stream_name":"stdout","time":918.507629319,"data":"step 121/610 loss 2.2726 lr 9.48e-05 gnorm 4.88 4,730 tok/s, 14.0 min\n"}
+,{"stream_name":"stdout","time":974.786060549,"data":"step 131/610 loss 2.1954 lr 9.36e-05 gnorm 5.74 4,799 tok/s, 14.9 min\n"}
+,{"stream_name":"stdout","time":1031.44911511,"data":"step 141/610 loss 2.0190 lr 9.22e-05 gnorm 4.37 4,857 tok/s, 15.9 min\n"}
+,{"stream_name":"stdout","time":1088.043395088,"data":"step 151/610 loss 2.0125 lr 9.08e-05 gnorm 3.47 4,910 tok/s, 16.8 min\n"}
+,{"stream_name":"stdout","time":1144.203693748,"data":"step 161/610 loss 2.3045 lr 8.93e-05 gnorm 2.96 4,959 tok/s, 17.7 min\n"}
+,{"stream_name":"stdout","time":1200.57355994,"data":"step 171/610 loss 2.1671 lr 8.77e-05 gnorm 2.99 5,002 tok/s, 18.7 min\n"}
+,{"stream_name":"stdout","time":1256.192758833,"data":"step 181/610 loss 2.1834 lr 8.59e-05 gnorm 3.31 5,044 tok/s, 19.6 min\n"}
+,{"stream_name":"stdout","time":1312.135622752,"data":"step 191/610 loss 2.2620 lr 8.41e-05 gnorm 3.18 5,081 tok/s, 20.5 min\n"}
+,{"stream_name":"stdout","time":1382.149816534,"data":"step 200 val {'urdu': {'loss': 1.8167, 'ppl': 6.152, 'bits_per_byte': 0.9747}, 'eng': {'loss': 2.9981, 'ppl': 20.048, 'bits_per_byte': 0.936}}\n"}
+,{"stream_name":"stdout","time":1387.754788787,"data":"step 201/610 loss 2.3044 lr 8.22e-05 gnorm 2.60 5,037 tok/s, 21.8 min\n"}
+,{"stream_name":"stdout","time":1443.563168867,"data":"step 211/610 loss 2.4080 lr 8.03e-05 gnorm 2.69 5,071 tok/s, 22.7 min\n"}
+,{"stream_name":"stdout","time":1499.09901294,"data":"step 221/610 loss 2.0508 lr 7.82e-05 gnorm 3.18 5,104 tok/s, 23.6 min\n"}
+,{"stream_name":"stdout","time":1554.752088974,"data":"step 231/610 loss 2.0596 lr 7.61e-05 gnorm 2.39 5,134 tok/s, 24.6 min\n"}
+,{"stream_name":"stdout","time":1610.584689385,"data":"step 241/610 loss 2.1950 lr 7.39e-05 gnorm 2.49 5,160 tok/s, 25.5 min\n"}
+,{"stream_name":"stdout","time":1665.742583332,"data":"step 251/610 loss 1.8005 lr 7.17e-05 gnorm 2.62 5,188 tok/s, 26.4 min\n"}
+,{"stream_name":"stdout","time":1721.132971444,"data":"step 261/610 loss 2.0973 lr 6.94e-05 gnorm 2.84 5,212 tok/s, 27.3 min\n"}
+,{"stream_name":"stdout","time":1776.173887558,"data":"step 271/610 loss 1.8678 lr 6.70e-05 gnorm 4.51 5,236 tok/s, 28.3 min\n"}
+,{"stream_name":"stdout","time":1831.486281226,"data":"step 281/610 loss 2.0755 lr 6.47e-05 gnorm 3.83 5,258 tok/s, 29.2 min\n"}
+,{"stream_name":"stdout","time":1886.399505407,"data":"step 291/610 loss 2.0509 lr 6.23e-05 gnorm 2.50 5,279 tok/s, 30.1 min\n"}
+,{"stream_name":"stdout","time":1954.911130524,"data":"step 300 val {'urdu': {'loss': 1.7301, 'ppl': 5.641, 'bits_per_byte': 0.9282}, 'eng': {'loss': 2.9816, 'ppl': 19.719, 'bits_per_byte': 0.9309}}\n"}
+,{"stream_name":"stdout","time":1960.452511761,"data":"step 301/610 loss 2.0679 lr 5.99e-05 gnorm 2.25 5,246 tok/s, 31.3 min\n"}
+,{"stream_name":"stdout","time":2015.854797949,"data":"step 311/610 loss 1.8310 lr 5.74e-05 gnorm 2.66 5,265 tok/s, 32.3 min\n"}
+,{"stream_name":"stdout","time":2070.953398071,"data":"step 321/610 loss 2.0492 lr 5.50e-05 gnorm 2.81 5,284 tok/s, 33.2 min\n"}
+,{"stream_name":"stdout","time":2125.820395246,"data":"step 331/610 loss 1.9981 lr 5.26e-05 gnorm 2.83 5,302 tok/s, 34.1 min\n"}
+,{"stream_name":"stdout","time":2180.453260136,"data":"step 341/610 loss 1.8784 lr 5.01e-05 gnorm 2.48 5,320 tok/s, 35.0 min\n"}
+,{"stream_name":"stdout","time":2235.45355726,"data":"step 351/610 loss 2.1630 lr 4.77e-05 gnorm 2.41 5,337 tok/s, 35.9 min\n"}
+,{"stream_name":"stdout","time":2290.467831966,"data":"step 361/610 loss 1.8398 lr 4.53e-05 gnorm 2.36 5,352 tok/s, 36.8 min\n"}
+,{"stream_name":"stdout","time":2345.129053857,"data":"step 371/610 loss 2.3383 lr 4.30e-05 gnorm 2.58 5,368 tok/s, 37.7 min\n"}
+,{"stream_name":"stdout","time":2399.618590543,"data":"step 381/610 loss 2.1017 lr 4.06e-05 gnorm 2.62 5,383 tok/s, 38.7 min\n"}
+,{"stream_name":"stdout","time":2453.974365833,"data":"step 391/610 loss 1.7768 lr 3.83e-05 gnorm 2.08 5,398 tok/s, 39.6 min\n"}
+,{"stream_name":"stdout","time":2522.230126484,"data":"step 400 val {'urdu': {'loss': 1.6698, 'ppl': 5.311, 'bits_per_byte': 0.8959}, 'eng': {'loss': 2.952, 'ppl': 19.145, 'bits_per_byte': 0.9216}}\n"}
+,{"stream_name":"stdout","time":2527.776163087,"data":"step 401/610 loss 1.8323 lr 3.61e-05 gnorm 2.79 5,369 tok/s, 40.8 min\n"}
+,{"stream_name":"stdout","time":2582.338325517,"data":"step 411/610 loss 2.1398 lr 3.39e-05 gnorm 1.95 5,383 tok/s, 41.7 min\n"}
+,{"stream_name":"stdout","time":2636.608259274,"data":"step 421/610 loss 1.8575 lr 3.18e-05 gnorm 2.12 5,396 tok/s, 42.6 min\n"}
+,{"stream_name":"stdout","time":2691.577590345,"data":"step 431/610 loss 1.9852 lr 2.97e-05 gnorm 2.40 5,408 tok/s, 43.5 min\n"}
+,{"stream_name":"stdout","time":2745.752416968,"data":"step 441/610 loss 2.2869 lr 2.78e-05 gnorm 1.97 5,421 tok/s, 44.4 min\n"}
+,{"stream_name":"stdout","time":2800.505932617,"data":"step 451/610 loss 1.7007 lr 2.59e-05 gnorm 2.44 5,433 tok/s, 45.3 min\n"}
+,{"stream_name":"stdout","time":2854.668367846,"data":"step 461/610 loss 2.1753 lr 2.41e-05 gnorm 2.03 5,445 tok/s, 46.2 min\n"}
+,{"stream_name":"stdout","time":2909.142711243,"data":"step 471/610 loss 2.1953 lr 2.23e-05 gnorm 1.99 5,456 tok/s, 47.1 min\n"}
+,{"stream_name":"stdout","time":2963.469594765,"data":"step 481/610 loss 2.1324 lr 2.07e-05 gnorm 1.84 5,467 tok/s, 48.1 min\n"}
+,{"stream_name":"stdout","time":3018.078580653,"data":"step 491/610 loss 2.0126 lr 1.92e-05 gnorm 2.30 5,477 tok/s, 49.0 min\n"}
+,{"stream_name":"stdout","time":3085.287663365,"data":"step 500 val {'urdu': {'loss': 1.6276, 'ppl': 5.092, 'bits_per_byte': 0.8733}, 'eng': {'loss': 2.9175, 'ppl': 18.494, 'bits_per_byte': 0.9108}}\n"}
+,{"stream_name":"stdout","time":3090.689037891,"data":"step 501/610 loss 2.0183 lr 1.78e-05 gnorm 2.40 5,453 tok/s, 50.2 min\n"}
+,{"stream_name":"stdout","time":3144.772818691,"data":"step 511/610 loss 1.9877 lr 1.64e-05 gnorm 1.78 5,464 tok/s, 51.1 min\n"}
+,{"stream_name":"stdout","time":3199.033001329,"data":"step 521/610 loss 2.0861 lr 1.52e-05 gnorm 1.95 5,474 tok/s, 52.0 min\n"}
+,{"stream_name":"stdout","time":3252.96740864,"data":"step 531/610 loss 1.8799 lr 1.42e-05 gnorm 1.75 5,484 tok/s, 52.9 min\n"}
+,{"stream_name":"stdout","time":3306.823706757,"data":"step 541/610 loss 1.9814 lr 1.32e-05 gnorm 1.93 5,494 tok/s, 53.8 min\n"}
+,{"stream_name":"stdout","time":3360.83062663,"data":"step 551/610 loss 2.0228 lr 1.24e-05 gnorm 1.86 5,504 tok/s, 54.7 min\n"}
+,{"stream_name":"stdout","time":3414.930124377,"data":"step 561/610 loss 1.9303 lr 1.16e-05 gnorm 2.01 5,513 tok/s, 55.6 min\n"}
+,{"stream_name":"stdout","time":3468.545184906,"data":"step 571/610 loss 2.0302 lr 1.11e-05 gnorm 2.03 5,522 tok/s, 56.5 min\n"}
+,{"stream_name":"stdout","time":3522.165063963,"data":"step 581/610 loss 1.6613 lr 1.06e-05 gnorm 1.77 5,531 tok/s, 57.4 min\n"}
+,{"stream_name":"stdout","time":3576.160294834,"data":"step 591/610 loss 2.0365 lr 1.03e-05 gnorm 2.19 5,540 tok/s, 58.3 min\n"}
+,{"stream_name":"stdout","time":3643.751465684,"data":"step 600 val {'urdu': {'loss': 1.6039, 'ppl': 4.972, 'bits_per_byte': 0.8605}, 'eng': {'loss': 2.8948, 'ppl': 18.081, 'bits_per_byte': 0.9038}}\n"}
+,{"stream_name":"stdout","time":3649.011883632,"data":"step 601/610 loss 2.1741 lr 1.01e-05 gnorm 1.80 5,518 tok/s, 59.5 min\n"}
+,{"stream_name":"stdout","time":3697.312418649,"data":"step 610/610 loss 1.8045 lr 1.00e-05 gnorm 1.89 5,526 tok/s, 60.3 min\n"}
+,{"stream_name":"stdout","time":3716.14738328,"data":"step 610 val {'urdu': {'loss': 1.6033, 'ppl': 4.969, 'bits_per_byte': 0.8602}, 'eng': {'loss': 2.8928, 'ppl': 18.044, 'bits_per_byte': 0.9031}}\n"}
+,{"stream_name":"stderr","time":3717.427743719,"data":"\rWriting model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\rWriting model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.23s/it]\rWriting model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.24s/it]\n"}
+,{"stream_name":"stdout","time":3718.991436136,"data":"done in 60.6 min\n"}
+,{"stream_name":"stderr","time":3718.991873168,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":3718.991888821,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":3726.616356592,"data":"run A3_u75 finished with exit code 0\n"}
+,{"stream_name":"stderr","time":3731.762297012,"data":"W1225 07:46:01.693000 487 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":3731.762329199,"data":"W1225 07:46:01.693000 487 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":3731.762337739,"data":"W1225 07:46:01.693000 487 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":3731.762346819,"data":"W1225 07:46:01.693000 487 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":3739.635970763,"data":"run A4_u50: 610 steps, 32 rows (32,768 tokens) per step, accum 4, urdu rows 9,766, english rows 9,765, world 2\n"}
+,{"stream_name":"stderr","time":3739.778084343,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":3739.83257124,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":3741.688675657,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/290 [00:00\u003c03:31,  1.37it/s]\rLoading weights:   0%|          | 1/290 [00:01\u003c04:56,  1.03s/it]\rLoading weights: 100%|██████████| 290/290 [00:01\u003c00:00, 270.62it/s]\n"}
+,{"stream_name":"stderr","time":3741.853279596,"data":"\rLoading weights:  71%|███████▏  | 207/290 [00:00\u003c00:00, 338.16it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 293.96it/s]\n"}
+,{"stream_name":"stdout","time":3762.368666867,"data":"step 0 val {'urdu': {'loss': 2.6796, 'ppl': 14.58, 'bits_per_byte': 1.4377}, 'eng': {'loss': 2.682, 'ppl': 14.615, 'bits_per_byte': 0.8373}}\n"}
+,{"stream_name":"stderr","time":3762.412642654,"data":"[rank0]:W1225 07:46:32.344000 493 torch/_logging/_internal.py:1279] [0/0] Profiler record function \u003cclass 'torch.autograd.profiler.record_function'\u003e will be ignored\n"}
+,{"stream_name":"stderr","time":3762.413515816,"data":"[rank1]:W1225 07:46:32.344000 494 torch/_logging/_internal.py:1279] [0/0] Profiler record function \u003cclass 'torch.autograd.profiler.record_function'\u003e will be ignored\n"}
+,{"stream_name":"stderr","time":3772.373002921,"data":"[rank0]:W1225 07:46:42.304000 493 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stderr","time":3772.800997821,"data":"[rank1]:W1225 07:46:42.732000 494 torch/_inductor/utils.py:1731] [4/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":3855.692987728,"data":"step 1/610 loss 2.5584 lr 3.33e-06 gnorm 4.17 351 tok/s, 1.6 min\n"}
+,{"stream_name":"stdout","time":3909.591885381,"data":"step 11/610 loss 2.7268 lr 3.67e-05 gnorm 10.28 2,448 tok/s, 2.5 min\n"}
+,{"stream_name":"stdout","time":3962.11752578,"data":"step 21/610 loss 2.5189 lr 7.00e-05 gnorm 5.86 3,445 tok/s, 3.3 min\n"}
+,{"stream_name":"stdout","time":4014.295229798,"data":"step 31/610 loss 2.4993 lr 1.00e-04 gnorm 6.90 4,032 tok/s, 4.2 min\n"}
+,{"stream_name":"stdout","time":4067.381293769,"data":"step 41/610 loss 2.6517 lr 9.99e-05 gnorm 5.73 4,405 tok/s, 5.1 min\n"}
+,{"stream_name":"stdout","time":4119.882347026,"data":"step 51/610 loss 2.4607 lr 9.97e-05 gnorm 4.87 4,674 tok/s, 6.0 min\n"}
+,{"stream_name":"stdout","time":4172.841573297,"data":"step 61/610 loss 2.5674 lr 9.94e-05 gnorm 5.22 4,870 tok/s, 6.8 min\n"}
+,{"stream_name":"stdout","time":4225.652524622,"data":"step 71/610 loss 2.3409 lr 9.89e-05 gnorm 4.82 5,022 tok/s, 7.7 min\n"}
+,{"stream_name":"stdout","time":4278.350368438,"data":"step 81/610 loss 2.2019 lr 9.84e-05 gnorm 4.16 5,144 tok/s, 8.6 min\n"}
+,{"stream_name":"stdout","time":4330.89464899,"data":"step 91/610 loss 2.2843 lr 9.76e-05 gnorm 3.04 5,245 tok/s, 9.5 min\n"}
+,{"stream_name":"stdout","time":4397.372189837,"data":"step 100 val {'urdu': {'loss': 2.0359, 'ppl': 7.659, 'bits_per_byte': 1.0923}, 'eng': {'loss': 2.9176, 'ppl': 18.496, 'bits_per_byte': 0.9109}}\n"}
+,{"stream_name":"stdout","time":4402.657662332,"data":"step 101/610 loss 2.4135 lr 9.68e-05 gnorm 3.03 5,169 tok/s, 10.7 min\n"}
+,{"stream_name":"stdout","time":4455.550234727,"data":"step 111/610 loss 2.2736 lr 9.58e-05 gnorm 3.53 5,247 tok/s, 11.6 min\n"}
+,{"stream_name":"stdout","time":4508.372679492,"data":"step 121/610 loss 2.5898 lr 9.48e-05 gnorm 2.77 5,315 tok/s, 12.4 min\n"}
+,{"stream_name":"stdout","time":4561.211175239,"data":"step 131/610 loss 2.3943 lr 9.36e-05 gnorm 3.09 5,374 tok/s, 13.3 min\n"}
+,{"stream_name":"stdout","time":4614.082752156,"data":"step 141/610 loss 2.2807 lr 9.22e-05 gnorm 4.09 5,425 tok/s, 14.2 min\n"}
+,{"stream_name":"stdout","time":4666.914010493,"data":"step 151/610 loss 2.2229 lr 9.08e-05 gnorm 4.46 5,470 tok/s, 15.1 min\n"}
+,{"stream_name":"stdout","time":4719.497727351,"data":"step 161/610 loss 2.6142 lr 8.93e-05 gnorm 3.33 5,512 tok/s, 16.0 min\n"}
+,{"stream_name":"stdout","time":4772.167691279,"data":"step 171/610 loss 2.6634 lr 8.77e-05 gnorm 2.62 5,549 tok/s, 16.8 min\n"}
+,{"stream_name":"stdout","time":4824.748149708,"data":"step 181/610 loss 2.3182 lr 8.59e-05 gnorm 2.22 5,583 tok/s, 17.7 min\n"}
+,{"stream_name":"stdout","time":4877.590338836,"data":"step 191/610 loss 2.5587 lr 8.41e-05 gnorm 2.64 5,612 tok/s, 18.6 min\n"}
+,{"stream_name":"stdout","time":4943.658602825,"data":"step 200 val {'urdu': {'loss': 1.8876, 'ppl': 6.603, 'bits_per_byte': 1.0127}, 'eng': {'loss': 2.9281, 'ppl': 18.693, 'bits_per_byte': 0.9142}}\n"}
+,{"stream_name":"stdout","time":4948.890794198,"data":"step 201/610 loss 2.5830 lr 8.22e-05 gnorm 2.39 5,551 tok/s, 19.8 min\n"}
+,{"stream_name":"stdout","time":5001.469764054,"data":"step 211/610 loss 2.5084 lr 8.03e-05 gnorm 2.22 5,580 tok/s, 20.7 min\n"}
+,{"stream_name":"stdout","time":5054.342751865,"data":"step 221/610 loss 2.2935 lr 7.82e-05 gnorm 2.68 5,605 tok/s, 21.5 min\n"}
+,{"stream_name":"stdout","time":5106.942125302,"data":"step 231/610 loss 2.1499 lr 7.61e-05 gnorm 2.28 5,630 tok/s, 22.4 min\n"}
+,{"stream_name":"stdout","time":5159.317574546,"data":"step 241/610 loss 2.4041 lr 7.39e-05 gnorm 2.48 5,653 tok/s, 23.3 min\n"}
+,{"stream_name":"stdout","time":5211.814993308,"data":"step 251/610 loss 2.1541 lr 7.17e-05 gnorm 2.49 5,674 tok/s, 24.2 min\n"}
+,{"stream_name":"stdout","time":5264.626971963,"data":"step 261/610 loss 2.3623 lr 6.94e-05 gnorm 2.34 5,693 tok/s, 25.0 min\n"}
+,{"stream_name":"stdout","time":5317.407767245,"data":"step 271/610 loss 2.2441 lr 6.70e-05 gnorm 3.90 5,711 tok/s, 25.9 min\n"}
+,{"stream_name":"stdout","time":5369.631938249,"data":"step 281/610 loss 2.2943 lr 6.47e-05 gnorm 2.68 5,729 tok/s, 26.8 min\n"}
+,{"stream_name":"stdout","time":5422.390330007,"data":"step 291/610 loss 2.5405 lr 6.23e-05 gnorm 2.07 5,744 tok/s, 27.7 min\n"}
+,{"stream_name":"stdout","time":5488.261046689,"data":"step 300 val {'urdu': {'loss': 1.7981, 'ppl': 6.038, 'bits_per_byte': 0.9647}, 'eng': {'loss': 2.9054, 'ppl': 18.273, 'bits_per_byte': 0.9071}}\n"}
+,{"stream_name":"stdout","time":5493.596529806,"data":"step 301/610 loss 2.2693 lr 5.99e-05 gnorm 2.32 5,697 tok/s, 28.9 min\n"}
+,{"stream_name":"stdout","time":5546.135303346,"data":"step 311/610 loss 2.2115 lr 5.74e-05 gnorm 2.22 5,713 tok/s, 29.7 min\n"}
+,{"stream_name":"stdout","time":5598.65511045,"data":"step 321/610 loss 2.2401 lr 5.50e-05 gnorm 6.85 5,728 tok/s, 30.6 min\n"}
+,{"stream_name":"stdout","time":5650.820182712,"data":"step 331/610 loss 2.1893 lr 5.26e-05 gnorm 2.49 5,743 tok/s, 31.5 min\n"}
+,{"stream_name":"stdout","time":5703.555571894,"data":"step 341/610 loss 2.4571 lr 5.01e-05 gnorm 2.06 5,756 tok/s, 32.4 min\n"}
+,{"stream_name":"stdout","time":5756.232700229,"data":"step 351/610 loss 2.3103 lr 4.77e-05 gnorm 2.74 5,768 tok/s, 33.2 min\n"}
+,{"stream_name":"stdout","time":5808.438863519,"data":"step 361/610 loss 2.3572 lr 4.53e-05 gnorm 2.20 5,781 tok/s, 34.1 min\n"}
+,{"stream_name":"stdout","time":5860.94963875,"data":"step 371/610 loss 2.7985 lr 4.30e-05 gnorm 2.06 5,793 tok/s, 35.0 min\n"}
+,{"stream_name":"stdout","time":5913.35082113,"data":"step 381/610 loss 2.5094 lr 4.06e-05 gnorm 3.25 5,804 tok/s, 35.8 min\n"}
+,{"stream_name":"stdout","time":5965.944069841,"data":"step 391/610 loss 2.1602 lr 3.83e-05 gnorm 2.45 5,814 tok/s, 36.7 min\n"}
+,{"stream_name":"stdout","time":6031.958682314,"data":"step 400 val {'urdu': {'loss': 1.7364, 'ppl': 5.677, 'bits_per_byte': 0.9316}, 'eng': {'loss': 2.8764, 'ppl': 17.75, 'bits_per_byte': 0.898}}\n"}
+,{"stream_name":"stdout","time":6037.199705769,"data":"step 401/610 loss 2.0658 lr 3.61e-05 gnorm 2.46 5,776 tok/s, 37.9 min\n"}
+,{"stream_name":"stdout","time":6090.03694296,"data":"step 411/610 loss 2.1463 lr 3.39e-05 gnorm 2.48 5,786 tok/s, 38.8 min\n"}
+,{"stream_name":"stdout","time":6142.11524404,"data":"step 421/610 loss 2.2810 lr 3.18e-05 gnorm 2.18 5,797 tok/s, 39.7 min\n"}
+,{"stream_name":"stdout","time":6194.794663913,"data":"step 431/610 loss 2.2439 lr 2.97e-05 gnorm 2.16 5,806 tok/s, 40.5 min\n"}
+,{"stream_name":"stdout","time":6247.053534869,"data":"step 441/610 loss 2.3825 lr 2.78e-05 gnorm 1.92 5,816 tok/s, 41.4 min\n"}
+,{"stream_name":"stdout","time":6299.280701219,"data":"step 451/610 loss 1.9893 lr 2.59e-05 gnorm 2.46 5,825 tok/s, 42.3 min\n"}
+,{"stream_name":"stdout","time":6351.932386887,"data":"step 461/610 loss 2.6164 lr 2.41e-05 gnorm 4.51 5,833 tok/s, 43.2 min\n"}
+,{"stream_name":"stdout","time":6404.145118183,"data":"step 471/610 loss 2.3825 lr 2.23e-05 gnorm 1.94 5,842 tok/s, 44.0 min\n"}
+,{"stream_name":"stdout","time":6456.808289615,"data":"step 481/610 loss 2.4858 lr 2.07e-05 gnorm 1.92 5,850 tok/s, 44.9 min\n"}
+,{"stream_name":"stdout","time":6508.907412244,"data":"step 491/610 loss 2.2816 lr 1.92e-05 gnorm 2.10 5,858 tok/s, 45.8 min\n"}
+,{"stream_name":"stdout","time":6575.161104079,"data":"step 500 val {'urdu': {'loss': 1.6905, 'ppl': 5.422, 'bits_per_byte': 0.907}, 'eng': {'loss': 2.8429, 'ppl': 17.166, 'bits_per_byte': 0.8876}}\n"}
+,{"stream_name":"stdout","time":6580.33839276,"data":"step 501/610 loss 2.2926 lr 1.78e-05 gnorm 2.10 5,826 tok/s, 47.0 min\n"}
+,{"stream_name":"stdout","time":6632.998735459,"data":"step 511/610 loss 2.2330 lr 1.64e-05 gnorm 1.95 5,833 tok/s, 47.8 min\n"}
+,{"stream_name":"stdout","time":6685.245948502,"data":"step 521/610 loss 2.3088 lr 1.52e-05 gnorm 1.96 5,841 tok/s, 48.7 min\n"}
+,{"stream_name":"stdout","time":6737.35219013,"data":"step 531/610 loss 2.2128 lr 1.42e-05 gnorm 1.83 5,849 tok/s, 49.6 min\n"}
+,{"stream_name":"stdout","time":6789.767007064,"data":"step 541/610 loss 2.1071 lr 1.32e-05 gnorm 1.93 5,856 tok/s, 50.5 min\n"}
+,{"stream_name":"stdout","time":6842.490438684,"data":"step 551/610 loss 2.3410 lr 1.24e-05 gnorm 1.92 5,862 tok/s, 51.3 min\n"}
+,{"stream_name":"stdout","time":6895.148725488,"data":"step 561/610 loss 2.2622 lr 1.16e-05 gnorm 1.95 5,868 tok/s, 52.2 min\n"}
+,{"stream_name":"stdout","time":6947.676570752,"data":"step 571/610 loss 2.3222 lr 1.11e-05 gnorm 1.92 5,874 tok/s, 53.1 min\n"}
+,{"stream_name":"stdout","time":7000.167263537,"data":"step 581/610 loss 2.3486 lr 1.06e-05 gnorm 1.83 5,880 tok/s, 54.0 min\n"}
+,{"stream_name":"stdout","time":7052.699195872,"data":"step 591/610 loss 2.4546 lr 1.03e-05 gnorm 1.97 5,886 tok/s, 54.8 min\n"}
+,{"stream_name":"stdout","time":7118.74492463,"data":"step 600 val {'urdu': {'loss': 1.6671, 'ppl': 5.297, 'bits_per_byte': 0.8945}, 'eng': {'loss': 2.8224, 'ppl': 16.817, 'bits_per_byte': 0.8812}}\n"}
+,{"stream_name":"stdout","time":7123.974127568,"data":"step 601/610 loss 2.2982 lr 1.01e-05 gnorm 1.79 5,858 tok/s, 56.0 min\n"}
+,{"stream_name":"stdout","time":7171.313427555,"data":"step 610/610 loss 2.4484 lr 1.00e-05 gnorm 1.88 5,864 tok/s, 56.8 min\n"}
+,{"stream_name":"stdout","time":7190.13834482,"data":"step 610 val {'urdu': {'loss': 1.6669, 'ppl': 5.296, 'bits_per_byte': 0.8943}, 'eng': {'loss': 2.8208, 'ppl': 16.79, 'bits_per_byte': 0.8807}}\n"}
+,{"stream_name":"stderr","time":7191.469222961,"data":"\rWriting model shards:   0%|          | 0/1 [00:00\u003c?, ?it/s]\rWriting model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.28s/it]\rWriting model shards: 100%|██████████| 1/1 [00:01\u003c00:00,  1.28s/it]\n"}
+,{"stream_name":"stdout","time":7192.234525899,"data":"done in 57.1 min\n"}
+,{"stream_name":"stderr","time":7192.234977952,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":7192.235004774,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":7196.785128633,"data":"run A4_u50 finished with exit code 0\n"}
+,{"stream_name":"stderr","time":7199.095500332,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7199.095528217,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7199.364265305,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7199.364289919,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7200.228857923,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7201.432265327,"data":"[NbConvertApp] Writing 350982 bytes to __results__.html\n"}
+]
